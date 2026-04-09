@@ -1,0 +1,40 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Clone') {
+            steps {
+                echo 'Cloning repository...'
+            }
+        }
+
+        stage('Setup') {
+            steps {
+                echo 'This is the new ========================== Setting up environment...'
+                sh 'python3 --version'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Running application...'
+                sh 'python3 app.py'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Running tests...'
+                sh 'python3 -m unittest test_app.py'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploy stage (simulated)'
+                sh 'echo Deployment successful'
+            }
+        }
+    }
+}
